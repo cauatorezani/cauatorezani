@@ -10,6 +10,11 @@
   <linearGradient id="title" x1="0" x2="1">
     <stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#cfe8ff"/><stop offset="1" stop-color="#ffffff"/>
   </linearGradient>
+  <linearGradient id="sheenG" x1="0" x2="1">
+    <stop offset="0" stop-color="#cfe8ff" stop-opacity="0"/><stop offset=".35" stop-color="#cfe8ff" stop-opacity=".07"/>
+    <stop offset=".5" stop-color="#e6f3ff" stop-opacity=".2"/><stop offset=".65" stop-color="#cfe8ff" stop-opacity=".07"/>
+    <stop offset="1" stop-color="#cfe8ff" stop-opacity="0"/>
+  </linearGradient>
   <linearGradient id="pride" x1="0" x2="1">
     <stop offset="0" stop-color="#e40303"/><stop offset=".2" stop-color="#ff8c00"/><stop offset=".4" stop-color="#ffed00"/>
     <stop offset=".6" stop-color="#008026"/><stop offset=".8" stop-color="#24408e"/><stop offset="1" stop-color="#732982"/>
@@ -32,8 +37,8 @@
   .d1{animation-delay:.2s} .d2{animation-delay:.5s} .d3{animation-delay:.8s}
   @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   .pr{animation:prs 4s ease-in-out infinite} @keyframes prs{50%{opacity:.7}}
-  .scan{animation:scan 6s linear infinite}
-  @keyframes scan{from{transform:translateY(-40px)}to{transform:translateY(400px)}}
+  .sheen{animation:sheen 7s cubic-bezier(.45,0,.2,1) infinite}
+  @keyframes sheen{0%{transform:translateX(-500px)}45%,100%{transform:translateX(1300px)}}
 </style>
 <g clip-path="url(#c)">
   <rect width="900" height="360" fill="#050b16"/>
@@ -43,7 +48,7 @@
     <circle class="b3" cx="470" cy="330" r="130" fill="#0ea5e9" opacity=".35"/>
   </g>
   <rect width="900" height="360" fill="#020617" opacity=".25"/>
-  <rect class="scan" y="0" width="900" height="40" fill="#7cc4ff" opacity=".035"/>
+  <g transform="rotate(18 450 180)"><rect class="sheen" x="0" y="-300" width="320" height="960" fill="url(#sheenG)"/></g>
   <rect width="900" height="360" filter="url(#grain)"/>
   <g class="fade d1"><text class="t" x="450" y="178" text-anchor="middle" fill="url(#title)">cauatorezani</text></g>
   <g class="fade d2"><text class="sub" x="450" y="214" text-anchor="middle">SHADERS · 3D · FRONT-END</text></g>
