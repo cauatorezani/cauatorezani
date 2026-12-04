@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360">
+<defs>
+  <clipPath id="c"><rect width="900" height="360" rx="22"/></clipPath>
+  <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="55"/></filter>
+  
+<filter id="grain" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+  <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .06 0"/>
+</filter>
+  <linearGradient id="title" x1="0" x2="1">
+    <stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#cfe8ff"/><stop offset="1" stop-color="#ffffff"/>
+  </linearGradient>
+  <linearGradient id="pride" x1="0" x2="1">
+    <stop offset="0" stop-color="#e40303"/><stop offset=".2" stop-color="#ff8c00"/><stop offset=".4" stop-color="#ffed00"/>
+    <stop offset=".6" stop-color="#008026"/><stop offset=".8" stop-color="#24408e"/><stop offset="1" stop-color="#732982"/>
+  </linearGradient>
+  <linearGradient id="fadeX" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".12" stop-color="#fff"/><stop offset=".88" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <mask id="lineMask"><rect x="250" y="296" width="400" height="4" fill="url(#fadeX)"/></mask>
+  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#7cc4ff" stop-opacity=".55"/><stop offset=".5" stop-color="#7cc4ff" stop-opacity=".05"/><stop offset="1" stop-color="#3b82f6" stop-opacity=".45"/>
+  </linearGradient>
+</defs>
+<style>
+  .b1{animation:m1 14s ease-in-out infinite} .b2{animation:m2 18s ease-in-out infinite} .b3{animation:m3 16s ease-in-out infinite}
+  @keyframes m1{0%,100%{transform:translate(0,0)}50%{transform:translate(160px,60px)}}
+  @keyframes m2{0%,100%{transform:translate(0,0)}50%{transform:translate(-180px,-40px)}}
+  @keyframes m3{0%,100%{transform:translate(0,0)}50%{transform:translate(90px,-70px)}}
+  .t{font:800 82px -apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif;letter-spacing:-3px}
+  .sub{font:600 13px -apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif;letter-spacing:7px;fill:#9cc9f5}
+  .pill text{font:500 12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#cfe6ff}
+  .fade{opacity:0;animation:in 1.2s ease forwards}
+  .d1{animation-delay:.2s} .d2{animation-delay:.5s} .d3{animation-delay:.8s}
+  @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .pr{animation:prs 4s ease-in-out infinite} @keyframes prs{50%{opacity:.7}}
+  .scan{animation:scan 6s linear infinite}
+  @keyframes scan{from{transform:translateY(-40px)}to{transform:translateY(400px)}}
+</style>
+<g clip-path="url(#c)">
+  <rect width="900" height="360" fill="#050b16"/>
+  <g filter="url(#blur)">
+    <circle class="b1" cx="220" cy="120" r="150" fill="#1d4ed8" opacity=".75"/>
+    <circle class="b2" cx="700" cy="250" r="170" fill="#38bdf8" opacity=".45"/>
+    <circle class="b3" cx="470" cy="330" r="130" fill="#0ea5e9" opacity=".35"/>
+  </g>
+  <rect width="900" height="360" fill="#020617" opacity=".25"/>
+  <rect class="scan" y="0" width="900" height="40" fill="#7cc4ff" opacity=".035"/>
+  <rect width="900" height="360" filter="url(#grain)"/>
+  <g class="fade d1"><text class="t" x="450" y="178" text-anchor="middle" fill="url(#title)">cauatorezani</text></g>
+  <g class="fade d2"><text class="sub" x="450" y="214" text-anchor="middle">SHADERS · 3D · FRONT-END</text></g>
+  <g class="fade d3 pill">
+    <rect x="300" y="240" width="92" height="28" rx="14" fill="#0b1a30" stroke="#7cc4ff" stroke-opacity=".3"/><text x="346" y="258" text-anchor="middle">glsl/wgsl</text>
+    <rect x="404" y="240" width="92" height="28" rx="14" fill="#0b1a30" stroke="#7cc4ff" stroke-opacity=".3"/><text x="450" y="258" text-anchor="middle">three.js</text>
+    <rect x="508" y="240" width="92" height="28" rx="14" fill="#0b1a30" stroke="#7cc4ff" stroke-opacity=".3"/><text x="554" y="258" text-anchor="middle">creative</text>
+  </g>
+</g>
+<g class="fade d3"><g class="pr" mask="url(#lineMask)"><rect x="250" y="296" width="400" height="4" rx="2" fill="url(#pride)"/></g></g>
+<rect x=".5" y=".5" width="899" height="359" rx="22" fill="none" stroke="url(#edge)"/>
+</svg>
